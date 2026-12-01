@@ -12,7 +12,7 @@
 | --- | --- |
 | `index.html` | 페이지 전체 (섹션·문구·폼 구조) |
 | `styles.css` | 디자인 전체 (색 토큰, 타이포, 반응형, 다크 테마) |
-| `script.js` | 모바일 메뉴, 등장 효과, 요금→폼 연결, 문의 요약·메일·복사 |
+| `script.js` | 모바일 메뉴, 등장 효과, 요금→폼 연결, 문의 폼 Netlify 전송·실패 시 메일/복사 |
 | `assets/showcase-desktop.webp` | 포트폴리오 썸네일 — 카페 모퉁이 데스크톱 화면 |
 | `assets/showcase-mobile.webp` | 포트폴리오 썸네일 — 카페 모퉁이 모바일 화면 |
 | `assets/fonts/PretendardVariable.woff2` | Pretendard 가변 폰트 (SIL OFL 1.1, 상업적 사용 가능) |
@@ -49,41 +49,21 @@ python3 -m http.server 8000
 
 ## 문의 폼이 동작하는 방식 (중요)
 
-이 사이트는 서버가 없는 정적 페이지입니다. 그래서 **"전송 완료"라고 거짓으로 알리지 않습니다.** 제출하면:
+문의 폼은 **Netlify Forms**로 바로 접수됩니다. 페이지를 떠나지 않고, 제출하면 그 자리에서 접수 결과를 보여 줍니다.
 
 1. 입력값을 검사하고(필수 4개), 비어 있으면 어떤 항목인지 알려 줍니다.
-2. 입력 내용을 아래 형식으로 정리해 화면에 보여 줍니다.
-
-```
-[페이지온 제작 문의]
-
-매장·브랜드명 : 카페 모퉁이
-업종 : 카페 · 베이커리
-희망 플랜 : 라이트 (79,000원)
-연락처 : 010-0000-0000
-요청사항 : 없음
-```
-
-3. 두 가지 전달 방법을 제공합니다.
+2. `fetch("/", { method: "POST" })` 로 폼 값을 전송합니다. Netlify가 `form-name=inquiry` 를 보고 `inquiry` 폼으로 접수합니다.
+3. 응답이 정상(2xx)이면 **"문의가 정상 접수되었습니다."** 화면과 함께 보낸 내용 요약을 보여 줍니다.
+   - 네트워크 오류·5xx 등 실패하면 **"문의를 보내지 못했습니다."** 와 함께 대체 수단을 보여 줍니다.
    - **메일 앱으로 보내기** — `mailto:03m31daypsf@gmail.com` 으로 제목·본문이 채워진 메일을 엽니다.
-   - **내용 한 번에 복사** — 클립보드에 복사해 카톡·문자에 붙여넣을 수 있습니다(복사가 막힌 브라우저에서는 직접 선택 안내).
+   - **내용 한 번에 복사** — 클립보드에 복사해 카톡·문자에 붙여넣을 수 있습니다.
 
-### 나중에 Formspree 등을 붙일 때
+### 폼 설정 위치
 
-`script.js` 의 제출 처리부( `form.addEventListener("submit", ...)` )에서 요약문(`summaryText`)을 만든 뒤, 아래처럼 바꾸면 됩니다. 화면 문구("아직 자동 접수 서버가 연결되지 않아…")도 함께 고쳐 주세요.
-
-```js
-fetch("https://formspree.io/f/여기에_폼_ID", {
-  method: "POST",
-  headers: { "Content-Type": "application/json", Accept: "application/json" },
-  body: JSON.stringify({ shop, category, plan, contact, memo })
-}).then(function (res) {
-  if (!res.ok) throw new Error("send failed");
-  // 성공했을 때만 "접수되었습니다"를 보여 줍니다.
-}).catch(function () {
-  // 실패하면 메일/복사 안내를 그대로 남깁니다.
-});
-```
+- `index.html` 의 `<form class="form" id="inquiry-form" name="inquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">` — 폼 이름, 스팸 방지(허니팟) 설정.
+- 숨은 `form-name` input과 `bot-field` 허니팟은 같은 폼 안에 있습니다. 허니팟에 값이 들어오면 스팸으로 분류됩니다.
+- 폼 필드 이름(`shop`, `category`, `plan`, `contact`, `memo`)을 바꾸면 Netlify 대시보드의 폼 필드도 새 이름으로 다시 인식됩니다(재배포 후).
+- Netlify 대시보드 → 해당 사이트 → **Forms**: 접수된 문의 확인·CSV 내려받기, **Submission notifications** 에서 새 문의 알림(이메일) 관리.
 
 ## 아직 채워야 할 것 (배포 전 체크리스트)
 
@@ -91,7 +71,7 @@ fetch("https://formspree.io/f/여기에_폼_ID", {
 | --- | --- | --- |
 | 카카오톡 1:1 오픈채팅 URL | **연결 완료** — https://open.kakao.com/o/sER7fwZi (`#kakao-btn` 이 `<a href>`, 새 탭) | 오픈채팅방을 새로 만들면 `index.html` 의 `#kakao-btn` `href` 만 교체 |
 | 문의 이메일 | `03m31daypsf@gmail.com` (임시) | `index.html` 의 `mailto:` 2곳, `script.js` 의 `mailto:` 1곳, 푸터 |
-| 자동 접수 | 없음(메일·복사 방식) | 위 Formspree 항목 참고 |
+| 자동 접수 | **Netlify Forms (`inquiry`)** — 폼 감지 켜짐, 허니팟 사용, 새 문의 이메일 알림 `03m31daypsf@gmail.com` | 폼 이름을 바꾸면 `index.html` 의 `name`·`form-name`·`data-netlify` 폼과 `script.js` 의 `form-name` 값을 함께 수정 |
 | 요금·특가 조건 | 0원 / 79,000원 / 149,000원, 선착순 5곳 | `index.html` 요금 섹션 — 가격이 바뀌면 `script.js` 의 `PLAN_VALUES` 와 라디오 `value` 도 같이 수정 |
 | 라이브 샘플 링크 | https://03m31daypsf-eng.github.io/sample-cafe/ | 히어로 버튼, 포트폴리오 카드(3곳) |
 | 사업자 정보 | 없음 | 실제 판매를 시작하면 푸터에 상호·연락처·(해당 시)사업자등록번호 표기 |
@@ -99,16 +79,17 @@ fetch("https://formspree.io/f/여기에_폼_ID", {
 
 ## 배포
 
-GitHub Pages 기준(샘플 `sample-cafe`와 같은 방식):
+운영 사이트: **https://pageon-kr.netlify.app/** (Netlify, 프로젝트 `pageon-kr`). GitHub `main` 브랜치에 푸시하면 자동으로 배포됩니다.
 
 ```bash
 cd projects/pageon
-git init && git add . && git commit -m "페이지온 메인 페이지"
-git remote add origin https://github.com/03m31daypsf-eng/pageon.git
-git push -u origin main
+git add -A && git commit -m "변경 내용" && git push origin main
 ```
 
-저장소 Settings → Pages 에서 `main` / root 를 선택하면 `https://03m31daypsf-eng.github.io/pageon/` 로 열립니다.
+- Netlify 대시보드(https://app.netlify.com/projects/pageon-kr) → **Deploys** 에서 배포 상태 확인, 필요하면 Trigger deploy.
+- **Forms** 가 켜져 있어야 문의가 접수됩니다. 새로 폼을 추가·수정한 뒤 직접 재배포할 때는 Deploys → Trigger deploy 를 한 번 실행해야 폼이 다시 인식됩니다.
+- 같은 저장소를 GitHub Pages(`https://03m31daypsf-eng.github.io/pageon/`)로도 열 수 있지만, **GitHub Pages 에서는 Netlify Forms 가 동작하지 않아** 문의 전송이 실패 화면(메일·복사 안내)으로 떨어집니다.
+- 샘플 사이트(`sample-cafe` 등)는 GitHub Pages 를 그대로 씁니다.
 
 ## 미리보기 다시 만들기
 
@@ -124,6 +105,6 @@ python3 make-previews.py
 - 콘솔 오류·경고 0건, 실패한 요청 0건, 깨진 이미지 0건
 - 가로 넘침 없음: 320 / 360 / 390 / 430 / 600 / 768 / 900 / 1024 / 1280 / 1440px, 라이트·다크 모두
 - 글자 대비: 본문 18.2:1(라이트) / 17.7:1(다크), 작은 회색 안내문 4.6:1 이상
-- 폼: 빈 제출 시 4개 항목 안내 → 정상 입력 시 요약 생성, mailto 링크 생성, 클립보드 복사 일치 확인
+- 폼: Netlify Forms(`inquiry`) 연동 — 실제 라이브 페이지에서 제출 → Netlify 대시보드에 접수 확인(2026-12-01), 실패 시 메일/복사 대체 화면 확인
 - 카톡 버튼: `<a>` · href `https://open.kakao.com/o/sER7fwZi` · `target="_blank"` · `rel="noopener"`, "준비 중" 안내·`연결 예정` 태그 제거 확인
 - 키보드 포커스 링, 스킵 링크, `prefers-reduced-motion` 대응 포함
