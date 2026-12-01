@@ -1,6 +1,6 @@
 /* 페이지온 — 상호작용
    1) 모바일 메뉴  2) 등장 효과  3) 요금 → 폼 연결
-   4) 문의 폼: 내용을 정리해 메일/복사로 전달(서버 없음) */
+   4) 문의 폼: Netlify Forms(#inquiry-form)로 바로 접수, 실패 시 메일/복사 대체 */
 (function () {
   "use strict";
 
@@ -98,11 +98,40 @@
   if (form && result) {
     var errorBox = document.getElementById("form-error");
     var resultText = document.getElementById("result-text");
+    var resultEyebrow = document.getElementById("result-eyebrow");
+    var resultTitle = document.getElementById("result-title");
+    var resultLead = document.getElementById("result-lead");
+    var submitBtn = document.getElementById("submit-btn");
     var mailBtn = document.getElementById("mail-btn");
     var copyBtn = document.getElementById("copy-btn");
     var copyNote = document.getElementById("copy-note");
     var editBtn = document.getElementById("edit-btn");
+    var copyLabel = "보낸 내용 복사";
     var summaryText = "";
+
+    /* 접수 완료 / 전송 실패 두 가지 결과 화면을 같은 영역에서 바꿔 보여줍니다. */
+    function showResult(kind) {
+      var ok = kind === "success";
+
+      resultEyebrow.textContent = ok ? "접수 완료" : "전송 실패";
+      resultTitle.textContent = ok
+        ? "문의가 정상 접수되었습니다."
+        : "문의를 보내지 못했습니다.";
+      resultLead.textContent = ok
+        ? "확인 후 빠르게 연락드릴게요. 보내주신 내용은 아래와 같습니다."
+        : "잠시 후 다시 시도하시거나, 아래 내용을 메일이나 카톡으로 보내주세요.";
+
+      mailBtn.hidden = ok;
+      copyLabel = ok ? "보낸 내용 복사" : "내용 한 번에 복사";
+      copyBtn.textContent = copyLabel;
+      editBtn.textContent = ok ? "입력 내용 수정하기" : "다시 시도하기";
+      copyNote.textContent = "";
+
+      form.hidden = true;
+      result.hidden = false;
+      resultText.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -145,17 +174,41 @@
 
       resultText.textContent = summaryText;
 
+      /* 전송 실패 시 바로 쓸 수 있도록 메일 링크도 미리 채워 둡니다. */
       var subject = "[페이지온] " + shop + " 제작 문의";
       mailBtn.href =
         "mailto:03m31daypsf@gmail.com" +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(summaryText);
 
-      copyNote.textContent = "";
-      form.hidden = true;
-      result.hidden = false;
-      resultText.focus({ preventScroll: true });
-      result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      /* Netlify Forms로 전송: 폼 필드 전체 + form-name */
+      var payload = new URLSearchParams();
+      payload.append("form-name", "inquiry");
+      new FormData(form).forEach(function (value, key) {
+        if (key === "form-name") return;
+        payload.append(key, typeof value === "string" ? value : "");
+      });
+
+      var originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "보내는 중…";
+
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload.toString()
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          showResult("success");
+        })
+        .catch(function () {
+          showResult("error");
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        });
     });
 
     /* 위 입력을 고치면 안내 문구는 지웁니다. */
@@ -167,7 +220,7 @@
       function done() {
         copyNote.textContent = "복사되었습니다. 메일에 붙여넣거나 카톡으로 보내주세요.";
         copyBtn.textContent = "복사됨";
-        setTimeout(function () { copyBtn.textContent = "내용 한 번에 복사"; }, 2600);
+        setTimeout(function () { copyBtn.textContent = copyLabel; }, 2600);
       }
       function legacyCopy() {
         var ta = document.createElement("textarea");
