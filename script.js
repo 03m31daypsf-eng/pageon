@@ -1,6 +1,6 @@
 /* 페이지온 — 상호작용
    1) 모바일 메뉴  2) 등장 효과  3) 요금 → 폼 연결
-   4) 문의 폼: 내용을 정리해 메일/복사로 전달(서버 없음)  5) 카카오톡 자리표시자 */
+   4) 문의 폼: 내용을 정리해 메일/복사로 전달(서버 없음) */
 (function () {
   "use strict";
 
@@ -195,17 +195,6 @@
     editBtn.addEventListener("click", function () {
       showForm();
       document.getElementById("shop").focus();
-    });
-  }
-
-  /* ── 5. 카카오톡 오픈채팅 자리표시자 ─────────────────────── */
-  var kakaoBtn = document.getElementById("kakao-btn");
-  var kakaoNote = document.getElementById("kakao-note");
-  if (kakaoBtn && kakaoNote) {
-    kakaoBtn.addEventListener("click", function () {
-      /* 오픈채팅 URL이 정해지면 이 버튼을 <a href="https://open.kakao.com/o/...">로 바꾸면 됩니다. */
-      kakaoNote.hidden = false;
-      kakaoBtn.blur();
     });
   }
 })();
