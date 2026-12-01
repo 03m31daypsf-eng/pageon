@@ -1,0 +1,5 @@
+# 로컬 점검용 산출물 (저장소에는 올리지 않음)
+preview-*.png
+make-previews.py
+.run/
+.DS_Store

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 라이트 테마와, 어두운 화면을 쓰는 분을 위한 전용 다크 테마를 함께 제공합니다.
+     이 선언이 있어야 안드로이드 크롬·삼성 인터넷이 색을 임의로 반전(강제 다크)시키지 않고
+     styles.css의 @media (prefers-color-scheme: dark) 규칙을 그대로 씁니다. -->
+<meta name="color-scheme" content="light dark">
+<title>페이지온 PageOn · 가게의 첫 페이지를 켜드립니다</title>
+<meta name="description" content="소상공인·동네 매장을 위한 원페이지 웹사이트 제작 스튜디오, 페이지온. 모바일·PC 최적화, 다크모드, 월 호스팅 유지비 0원. 라이트 79,000원부터.">
+<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="페이지온 PageOn · 가게의 첫 페이지를 켜드립니다">
+<meta property="og:description" content="동네 가게를 위한 원페이지 웹사이트 제작. 모바일·PC 최적화, 다크모드, 월 호스팅 유지비 0원.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101114'/%3E%3Crect x='6' y='12' width='20' height='8' rx='4' fill='none' stroke='%23FBFAF8' stroke-width='2'/%3E%3Ccircle cx='21' cy='16' r='2.6' fill='%237E8BFF'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<!-- 상단 바 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="페이지온, 맨 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.2" y="8.2" width="17.6" height="7.6" rx="3.8" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="16" cy="12" r="2.3" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span class="brand-word">PageOn</span>
+      <span class="brand-ko">페이지온</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#strengths">강점</a>
+      <a href="#portfolio">포트폴리오</a>
+      <a href="#pricing">요금</a>
+      <a href="#contact">문의</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="btn btn-primary btn-sm topbar-cta" href="#contact">제작 문의</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="메뉴 열기">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 모바일 메뉴 -->
+<div class="sheet" id="menu-sheet" hidden>
+  <nav class="sheet-nav" aria-label="모바일 메뉴">
+    <a href="#strengths"><span class="sheet-num">01</span>강점</a>
+    <a href="#portfolio"><span class="sheet-num">02</span>포트폴리오</a>
+    <a href="#pricing"><span class="sheet-num">03</span>요금</a>
+    <a href="#process"><span class="sheet-num">04</span>진행 순서</a>
+    <a href="#contact"><span class="sheet-num">05</span>문의</a>
+  </nav>
+  <a class="btn btn-primary sheet-cta" href="#contact">무료 시안 · 제작 문의</a>
+  <p class="sheet-note">페이지온 · 원페이지 웹사이트 제작 스튜디오</p>
+</div>
+
+<main id="main">
+
+  <!-- 히어로 -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          웹사이트 제작 스튜디오 · 페이지온
+        </p>
+        <h1 class="reveal">
+          가게의 첫 페이지를,<br>
+          <span class="h1-accent">켜드립니다.</span>
+        </h1>
+        <p class="hero-lead reveal">
+          인스타그램과 플레이스만으로는 담기지 않는 것들이 있습니다.<br class="br-pc">
+          메뉴와 영업시간, 오시는 길, 그리고 가게의 분위기까지 —
+          한 장의 페이지로 정리해 드립니다.
+        </p>
+
+        <ul class="spec-list reveal" aria-label="핵심 포인트">
+          <li><span class="spec-k">화면</span>모바일 · PC 최적화</li>
+          <li><span class="spec-k">테마</span>라이트 · 다크 모드</li>
+          <li><span class="spec-k">유지</span>월 호스팅비 0원</li>
+        </ul>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#contact">
+            무료 시안 · 제작 문의
+            <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://03m31daypsf-eng.github.io/sample-cafe/" target="_blank" rel="noopener">
+            라이브 샘플 보기
+            <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+          </a>
+        </div>
+
+        <p class="hero-note reveal">
+          <span class="badge-live" aria-hidden="true"></span>
+          선착순 5곳 <strong>오픈 특가 0원</strong> 진행 중
+          <a href="#pricing">요금 보기</a>
+        </p>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="shot shot-desktop">
+          <div class="shot-bar">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="shot-url">03m31daypsf-eng.github.io/sample-cafe</span>
+          </div>
+          <img src="assets/showcase-desktop.webp" width="1400" height="875"
+               alt="카페 모퉁이 샘플 사이트의 데스크톱 화면 — 연남동 골목 카페 소개와 메뉴로 이어지는 첫 화면"
+               fetchpriority="high">
+        </div>
+        <div class="shot shot-phone">
+          <img src="assets/showcase-mobile.webp" width="585" height="1266"
+               alt="같은 사이트의 모바일 화면 — 폰 폭에서도 글자가 흐트러지지 않는다" fetchpriority="high">
+        </div>
+        <p class="shot-caption">실제 제작 샘플 · 카페 모퉁이</p>
+      </div>
+    </div>
+
+    <div class="container hero-foot">
+      <p>동네 가게 · 공방 · 스튜디오를 위한 원페이지</p>
+      <p class="hero-foot-scroll" aria-hidden="true">SCROLL <span></span></p>
+    </div>
+  </section>
+
+  <!-- 강점 -->
+  <section class="section" id="strengths">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-label"><span>01</span>강점</p>
+        <h2>인스타와 플레이스로는<br>부족한 한 칸을 채웁니다</h2>
+        <p class="section-desc">
+          프로필 링크로 끝나는 소개와, 지도에 찍히는 가게. 그 사이에
+          우리 가게를 제대로 보여줄 페이지가 하나 필요합니다.
+        </p>
+      </header>
+
+      <ul class="cards">
+        <li class="card reveal">
+          <span class="card-num" aria-hidden="true">01</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+          </span>
+          <h3>폰 화면부터 봅니다</h3>
+          <p>손님은 대부분 폰으로 봅니다. 390px 폭에서 먼저 확인하고 PC로 넓혀, 어느 화면에서도 글씨가 뭉개지지 않게 만듭니다.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card-num" aria-hidden="true">02</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M11.2 3.9h7.4a1.5 1.5 0 0 1 1.5 1.5v7.4a2 2 0 0 1-.6 1.4l-6.3 6.3a1.6 1.6 0 0 1-2.3 0l-6.3-6.3a1.6 1.6 0 0 1 0-2.3l6.3-6.3a2 2 0 0 1 1.3-.7Z"/><circle cx="16.2" cy="7.8" r="1.5"/></svg>
+          </span>
+          <h3>매달 나가는 비용 0원</h3>
+          <p>서버 없이 돌아가는 정적 페이지로 만들어 무료 호스팅에 올립니다. 도메인을 붙여도 월 서버비는 청구되지 않습니다.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card-num" aria-hidden="true">03</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10.4 13.6a3.7 3.7 0 0 0 5.2 0l2-2a3.7 3.7 0 0 0-5.2-5.2l-1 1"/><path d="M13.6 10.4a3.7 3.7 0 0 0-5.2 0l-2 2a3.7 3.7 0 0 0 5.2 5.2l1-1"/></svg>
+          </span>
+          <h3>지도·SNS·문의를 한 줄로</h3>
+          <p>오시는 길, 인스타그램, 전화, 카카오톡까지. 손님이 어디로 가야 할지 헤매지 않도록 동선을 정리해 둡니다.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card-num" aria-hidden="true">04</span>
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.4 2"/></svg>
+          </span>
+          <h3>일주일 안에 오픈</h3>
+          <p>문의 한 번이면 시작입니다. 가게 자료를 주시고 시안을 확인하시면, 그 주 안에 페이지가 열립니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 포트폴리오 -->
+  <section class="section section-alt" id="portfolio">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-label"><span>02</span>포트폴리오</p>
+        <h2>먼저 만든 페이지가<br>증명합니다</h2>
+        <p class="section-desc">
+          말로 설명하는 것보다 링크 하나가 빠릅니다.
+          실제로 올라가 있는 페이지를 직접 열어 보세요.
+        </p>
+      </header>
+
+      <article class="work reveal">
+        <div class="work-body">
+          <p class="work-tag"><span class="badge-live" aria-hidden="true"></span>샘플 01 · 카페</p>
+          <h3 class="work-title">카페, 모퉁이</h3>
+          <p class="work-desc">
+            연남동 골목의 작은 카페를 가정해 만든 원페이지입니다.
+            직접 볶은 원두 이야기부터 메뉴, 공간, 오시는 길, 문의까지
+            한 장에 담았습니다.
+          </p>
+          <ul class="work-meta">
+            <li>원페이지</li>
+            <li>라이트 · 다크</li>
+            <li>모바일 우선</li>
+          </ul>
+          <a class="work-link" href="https://03m31daypsf-eng.github.io/sample-cafe/" target="_blank" rel="noopener">
+            라이브 사이트 열기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+          </a>
+        </div>
+
+        <div class="work-visual">
+          <a class="shot shot-in-card" href="https://03m31daypsf-eng.github.io/sample-cafe/" target="_blank" rel="noopener" aria-label="카페 모퉁이 라이브 사이트 열기 (새 탭)">
+            <div class="shot-bar">
+              <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="shot-url">03m31daypsf-eng.github.io/sample-cafe</span>
+            </div>
+            <img src="assets/showcase-desktop.webp" width="1400" height="875" loading="lazy"
+                 alt="카페 모퉁이 데스크톱 화면 썸네일">
+          </a>
+          <div class="shot shot-phone-sm" aria-hidden="true">
+            <img src="assets/showcase-mobile.webp" width="585" height="1266" loading="lazy" alt="">
+          </div>
+        </div>
+      </article>
+
+      <article class="work-next reveal">
+        <div class="work-next-copy">
+          <p class="work-tag work-tag-quiet">다음 사례</p>
+          <h3>여기에 두 번째 가게가 들어옵니다</h3>
+          <p>
+            공방 · 스튜디오 · 동네 매장 맞춤 제작. 지금 신청하시면
+            <strong>오픈 특가 0원</strong>으로 첫 사례의 주인공이 됩니다.
+          </p>
+        </div>
+        <div class="work-next-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <a class="btn btn-ghost btn-sm work-next-btn" href="#contact">제작 문의하기</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 요금 -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-label"><span>03</span>요금</p>
+        <h2>한 번 결제,<br>이후는 0원</h2>
+        <p class="section-desc">
+          디자인부터 제작, 배포까지 한 번에. 매달 나가는 서버비는 받지 않습니다.
+        </p>
+      </header>
+
+      <div class="plans">
+        <article class="plan plan-featured reveal">
+          <p class="plan-badge">선착순 5곳</p>
+          <h3 class="plan-name">오픈 특가</h3>
+          <p class="plan-price"><strong>0</strong>원</p>
+          <p class="plan-note">포트폴리오 사례 등록 동의 조건</p>
+          <ul class="plan-list">
+            <li>원페이지 기본 제작</li>
+            <li>수정 2회</li>
+            <li>무료 호스팅 연결</li>
+            <li class="plan-list-muted">제작 후 사례 등록 동의 필요</li>
+          </ul>
+          <p class="plan-foot">5곳이 마감되면 라이트 79,000원부터 시작합니다.</p>
+          <button class="btn btn-primary plan-btn" type="button" data-plan="open">오픈 특가로 문의</button>
+        </article>
+
+        <article class="plan reveal">
+          <h3 class="plan-name">라이트</h3>
+          <p class="plan-price"><strong>79,000</strong>원</p>
+          <p class="plan-note">1회 결제</p>
+          <ul class="plan-list">
+            <li>매장 소개</li>
+            <li>메뉴 · 서비스</li>
+            <li>오시는 길</li>
+            <li>폼 · 카카오톡 문의 연결</li>
+            <li>수정 2회</li>
+          </ul>
+          <button class="btn btn-outline plan-btn" type="button" data-plan="light">라이트로 문의</button>
+        </article>
+
+        <article class="plan reveal">
+          <h3 class="plan-name">스탠다드</h3>
+          <p class="plan-price"><strong>149,000</strong>원</p>
+          <p class="plan-note">1회 결제</p>
+          <ul class="plan-list">
+            <li>섹션 확장</li>
+            <li>지도 · SNS 연동</li>
+            <li>기본 검색등록(SEO)</li>
+            <li>수정 3회</li>
+          </ul>
+          <button class="btn btn-outline plan-btn" type="button" data-plan="standard">스탠다드로 문의</button>
+        </article>
+      </div>
+
+      <p class="plans-include reveal">
+        <span>모든 플랜 공통</span>
+        모바일 · PC 반응형 &nbsp;·&nbsp; 다크모드 지원 &nbsp;·&nbsp; 무료 호스팅 연결(월 서버비 0원)
+      </p>
+    </div>
+  </section>
+
+  <!-- 진행 순서 -->
+  <section class="section section-alt" id="process">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-label"><span>04</span>진행 순서</p>
+        <h2>네 단계면<br>끝납니다</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <h3>접수</h3>
+          <p>폼이나 카카오톡으로 남겨주세요. 다음 날 안에 답장드립니다.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <h3>자료 전달</h3>
+          <p>사진, 메뉴, 영업시간 등 가게 이야기를 보내주시면 됩니다.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <h3>시안 확인 · 수정</h3>
+          <p>완성된 페이지를 먼저 보여드리고, 고칠 부분을 반영합니다.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">04</span>
+          <h3>공개 배포</h3>
+          <p>링크를 열고 인스타 프로필에 붙이면 끝. 이후에도 문의는 받습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 문의 -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-label"><span>05</span>문의</p>
+        <h2>우리 가게 페이지,<br>지금 시작할까요?</h2>
+        <p class="section-desc">
+          아래 내용을 적어 주시면 그대로 정리해 드립니다.
+          아직 정해지지 않은 것이 있어도 괜찮습니다.
+        </p>
+      </header>
+
+      <div class="contact-grid">
+        <!-- 신청 폼 -->
+        <div class="form-wrap reveal">
+          <form class="form" id="inquiry-form" novalidate>
+            <div class="field">
+              <label for="shop">매장 · 브랜드명 <span class="req" aria-hidden="true">*</span></label>
+              <input id="shop" name="shop" type="text" autocomplete="organization"
+                     placeholder="예) 카페 모퉁이" required>
+            </div>
+
+            <div class="field">
+              <label for="category">업종 <span class="req" aria-hidden="true">*</span></label>
+              <div class="select-wrap">
+                <select id="category" name="category" required>
+                  <option value="" selected disabled>선택해 주세요</option>
+                  <option>카페 · 베이커리</option>
+                  <option>음식점 · 주점</option>
+                  <option>공방 · 스튜디오</option>
+                  <option>뷰티 · 미용</option>
+                  <option>클래스 · 학원</option>
+                  <option>기타</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6.5 4 4 4-4"/></svg>
+              </div>
+            </div>
+
+            <fieldset class="field field-plans">
+              <legend>희망 플랜 <span class="req" aria-hidden="true">*</span></legend>
+              <div class="plan-picker">
+                <label class="picker">
+                  <input type="radio" name="plan" value="오픈 특가 (0원)" required>
+                  <span class="picker-body">
+                    <span class="picker-name">오픈 특가</span>
+                    <span class="picker-price">0원</span>
+                  </span>
+                </label>
+                <label class="picker">
+                  <input type="radio" name="plan" value="라이트 (79,000원)">
+                  <span class="picker-body">
+                    <span class="picker-name">라이트</span>
+                    <span class="picker-price">79,000원</span>
+                  </span>
+                </label>
+                <label class="picker">
+                  <input type="radio" name="plan" value="스탠다드 (149,000원)">
+                  <span class="picker-body">
+                    <span class="picker-name">스탠다드</span>
+                    <span class="picker-price">149,000원</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="contact-info">연락처 <span class="req" aria-hidden="true">*</span></label>
+              <input id="contact-info" name="contact" type="text" inputmode="tel" autocomplete="tel"
+                     placeholder="전화번호 또는 카카오톡 ID" required>
+            </div>
+
+            <div class="field">
+              <label for="memo">요청사항 <span class="opt">선택</span></label>
+              <textarea id="memo" name="memo" rows="3"
+                        placeholder="참고할 링크, 꼭 넣고 싶은 메뉴나 사진이 있다면 적어 주세요."></textarea>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <button class="btn btn-primary btn-block" type="submit">문의 내용 정리하기</button>
+            <p class="form-hint">
+              작성한 내용은 서버로 보내지지 않습니다. 다음 화면에서 메일로 보내거나 복사해 전달해 주세요.
+            </p>
+          </form>
+
+          <!-- 제출 후: 요약 + 메일/복사 -->
+          <div class="result" id="result" hidden>
+            <div class="result-head">
+              <p class="result-eyebrow">문의 내용</p>
+              <h3>이 내용으로 보내주세요</h3>
+              <p class="result-lead">
+                아직 자동 접수 서버가 연결되지 않아, 아래 두 방법 중 하나로 전달해 주시면 됩니다.
+              </p>
+            </div>
+            <pre class="result-body" id="result-text" tabindex="0"></pre>
+            <div class="result-actions">
+              <a class="btn btn-primary btn-block" id="mail-btn" href="mailto:03m31daypsf@gmail.com">메일 앱으로 보내기</a>
+              <button class="btn btn-outline btn-block" type="button" id="copy-btn">내용 한 번에 복사</button>
+            </div>
+            <p class="result-copy-note" id="copy-note" role="status" aria-live="polite"></p>
+            <button class="link-btn" type="button" id="edit-btn">입력 내용 수정하기</button>
+          </div>
+        </div>
+
+        <!-- 카카오톡 -->
+        <aside class="kakao-wrap reveal">
+          <div class="kakao">
+            <span class="kakao-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4c-4.4 0-8 2.8-8 6.3 0 2.2 1.4 4.2 3.6 5.4-.2.8-.7 2.2-.8 2.5 0 .3.2.4.5.3.3-.2 2-1.3 2.6-1.8.7.1 1.4.2 2.1.2 4.4 0 8-2.8 8-6.3S16.4 4 12 4Z"/></svg>
+            </span>
+            <h3>카카오톡 1:1 오픈채팅</h3>
+            <p>짧은 질문은 카톡이 빠릅니다. 링크가 열리기 전까지는 폼을 남겨 주시면 카톡으로 먼저 연락드립니다.</p>
+            <button class="btn btn-outline btn-block kakao-btn" type="button" id="kakao-btn" aria-describedby="kakao-note">
+              오픈채팅 열기
+              <span class="tag-soon">연결 예정</span>
+            </button>
+            <p class="kakao-note" id="kakao-note" role="status" aria-live="polite" hidden>
+              오픈채팅 링크는 아직 준비 중입니다. 지금은 위 신청 폼을 남겨 주시면 더 정확히 답장드릴 수 있어요.
+            </p>
+            <div class="kakao-mail">
+              <span>이메일</span>
+              <a href="mailto:03m31daypsf@gmail.com">03m31daypsf@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="prep">
+            <h3>먼저 준비하시면 좋은 것</h3>
+            <ul>
+              <li>가게 사진 3~5장</li>
+              <li>메뉴 · 서비스와 가격</li>
+              <li>영업시간, 주소, 전화번호</li>
+              <li>인스타그램 · 지도 링크</li>
+            </ul>
+            <p class="prep-note">없어도 됩니다. 시작하시면 하나씩 같이 정리해요.</p>
+          </div>
+
+          <p class="contact-note">
+            평일 기준 <strong>다음 날 안에</strong> 답장드립니다.
+            시안은 무료로 한 번 보여드리고, 마음에 드실 때 진행합니다.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.2" y="8.2" width="17.6" height="7.6" rx="3.8" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="16" cy="12" r="2.3" fill="var(--accent)"/>
+        </svg>
+      </span>
+      <span>페이지온 <em>PageOn</em></span>
+    </div>
+    <p class="footer-desc">소상공인 · 동네 매장을 위한 원페이지 웹사이트 제작 스튜디오</p>
+    <div class="footer-meta">
+      <a href="mailto:03m31daypsf@gmail.com">03m31daypsf@gmail.com</a>
+      <span>© 2026 PageOn</span>
+    </div>
+    <p class="footer-fine">
+      포트폴리오의 ‘카페, 모퉁이’는 제작 예시를 보여드리기 위한 가상의 가게입니다.
+      오픈채팅 링크는 준비 중이며, 그 전까지 문의는 폼과 이메일로 받습니다.
+    </p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
