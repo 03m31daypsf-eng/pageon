@@ -626,6 +626,7 @@ h2 {
   background: var(--bg-elev);
 }
 .work-body { padding: 6px 0; }
+.work + .work { margin-top: 14px; }
 .work-tag {
   display: inline-flex;
   align-items: center;
