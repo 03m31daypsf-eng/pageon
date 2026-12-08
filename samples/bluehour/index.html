@@ -108,8 +108,10 @@
       </div>
 
       <figure class="hero-figure">
-        <div class="arch">
-          <img src="assets/photo/hero.jpg" alt="푸른 눈매와 핑크 리본으로 연출한 블루아워의 포인트 메이크업" width="1122" height="1402" fetchpriority="high">
+        <div class="arch-frame">
+          <div class="arch">
+            <img src="assets/photo/hero.jpg" alt="푸른 눈매와 핑크 리본으로 연출한 블루아워의 포인트 메이크업" width="1122" height="1402" fetchpriority="high">
+          </div>
         </div>
         <figcaption class="fig-cap">
           <span class="fig-no">FIG. 01</span>
@@ -187,7 +189,7 @@
       </div>
 
       <div class="atelier-visual">
-        <figure class="frame reveal">
+        <figure class="frame frame-wide reveal">
           <img src="assets/photo/atelier.jpg" alt="파우더 블루 스트라이프 벽지와 금테 거울이 있는 블루아워 아틀리에" width="1400" height="932" loading="lazy">
           <figcaption>
             <span class="fig-no">FIG. 02</span>
@@ -466,8 +468,12 @@
             </g>
             <path class="map-route" d="M92 262C104 232 122 214 148 206S198 196 216 178 236 150 244 136"/>
             <circle class="map-station" cx="92" cy="262" r="5.5"/>
-            <text class="map-station-label" x="92" y="296" text-anchor="middle">홍대입구역 6번 출구</text>
-            <text class="map-road-label" x="284" y="196" text-anchor="middle">와우산로37길</text>
+            <text class="map-station-label" x="92" y="298" text-anchor="middle">홍대입구역 6번 출구</text>
+            <text class="map-road-label" x="330" y="204" text-anchor="middle">와우산로37길</text>
+            <g class="map-compass" aria-hidden="true">
+              <path d="M392 34V20M392 20l-4.5 6.5M392 20l4.5 6.5" />
+              <text x="392" y="47" text-anchor="middle">N</text>
+            </g>
             <g class="map-pin-g">
               <circle class="map-pin-ring" cx="246" cy="132" r="21"/>
               <circle class="map-pin" cx="246" cy="132" r="7"/>
@@ -520,11 +526,6 @@
     <p class="copy">© 2026 블루아워 (시안) · PageOn</p>
   </div>
 </footer>
-
-<nav class="mobile-bar" aria-label="빠른 예약">
-  <a class="btn btn-solid btn-sm" href="https://www.instagram.com/bluehour_makeup_official/" target="_blank" rel="noopener">인스타 DM</a>
-  <a class="btn btn-line btn-sm" href="tel:+82264542906">02-6454-2906</a>
-</nav>
 
 <script>
   // 라이트 / 다크 전환
