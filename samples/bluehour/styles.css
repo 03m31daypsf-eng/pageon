@@ -608,6 +608,11 @@ html[data-theme="dark"] .hero-glow {
   border-radius: 2px;
   box-shadow: var(--shadow-card);
 }
+.frame-wide img {
+  aspect-ratio: 4 / 4.3;
+  object-fit: cover;
+  object-position: 52% 52%;
+}
 .frame figcaption {
   display: flex;
   gap: 9px;
@@ -618,9 +623,9 @@ html[data-theme="dark"] .hero-glow {
 }
 .frame-small {
   position: absolute;
-  right: 0;
-  bottom: 46px;
-  width: 48%;
+  left: 0;
+  bottom: 52px;
+  width: 46%;
   padding: 9px;
   background: var(--paper);
   border: 1px solid var(--line);
