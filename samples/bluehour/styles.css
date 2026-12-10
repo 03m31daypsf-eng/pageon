@@ -686,12 +686,30 @@ html[data-theme="dark"] .hero-glow {
 .look {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 28px 24px 22px;
+  padding: 0;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.look-figure {
+  margin: 0;
+  background: var(--blue-soft);
+  border-bottom: 1px solid var(--line);
+}
+.look-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.look-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px 22px 20px;
 }
 .look:hover {
   border-color: var(--blue);
@@ -755,6 +773,24 @@ html[data-theme="dark"] .hero-glow {
   color: #fff;
 }
 .look-signature:hover { border-color: var(--blue); }
+
+/* ── 갤러리 ───────────────────────────────────────────── */
+.gallery-section { border-top: 1px solid var(--line); }
+.gal-grid {
+  columns: 3;
+  column-gap: 14px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.gal-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 14px;
+}
+.gal-item img {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: var(--shadow-card);
+}
 
 /* ── 가격 (메뉴판) ────────────────────────────────────── */
 .price-section {
@@ -1032,6 +1068,7 @@ html[data-theme="dark"] .hero-glow {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--on-deep);
 }
 .grade-yellow { background: #e7d9a8; color: #2f2a1d; border-color: #e7d9a8; }
@@ -1131,57 +1168,234 @@ html[data-theme="dark"] .hero-glow {
   gap: 11px;
   margin-top: 30px;
 }
-.pay-grid {
+/* 예약금 · 결제 */
+.pay-band {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.02fr 1fr;
   gap: 14px;
   margin-top: clamp(38px, 6vw, 62px);
+  align-items: start;
 }
-.pay-card {
-  padding: 22px;
+.pay-account {
+  padding: clamp(23px, 3vw, 34px);
+  background: var(--on-deep);
+  color: #22384b;
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+}
+.pay-account .eyebrow { color: #4a7099; }
+.pay-account h3 {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d3143;
+}
+.pay-desc { margin-top: 10px; font-size: 0.85rem; line-height: 1.85; }
+.pay-account .pay-desc { color: rgba(29, 49, 67, 0.78); }
+.pay-account .pay-desc strong,
+.pay-small strong { font-weight: 600; color: #16283a; }
+
+.acct {
+  margin-top: 20px;
+  padding: 18px 20px 16px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px dashed rgba(29, 49, 67, 0.26);
+  border-radius: 3px;
+}
+.acct-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 9px 11px;
+}
+.acct-bank {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f6e05a;
+  color: #3d2a06;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.acct-no {
+  font-family: var(--display);
+  font-size: clamp(1.28rem, 3.4vw, 1.72rem);
+  letter-spacing: 0.075em;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #16283a;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.acct-holder {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: rgba(29, 49, 67, 0.68);
+}
+.btn-copy {
+  margin-top: 14px;
+  padding: 11px 18px;
+  background: #22384b;
+  color: #f8f4ec;
+  font-size: 0.79rem;
+}
+.btn-copy:hover { background: #17293a; }
+.btn-copy.is-copied { background: #2f6b4f; }
+.btn-copy svg { width: 15px; height: 15px; }
+.pay-small {
+  margin-top: 15px;
+  font-size: 0.76rem;
+  line-height: 1.82;
+  color: rgba(29, 49, 67, 0.72);
+}
+
+.pay-side { display: grid; gap: 12px; }
+.pay-mini {
+  padding: 19px 21px;
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(245, 240, 230, 0.18);
-  border-radius: var(--radius);
+  border-radius: 3px;
 }
-.pay-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.pay-ico svg { width: 22px; height: 22px; color: var(--blue); }
-.chip {
-  display: inline-block;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-  font-family: var(--font);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-}
-.chip-line {
-  padding: 3px 9px;
-  background: transparent;
-  border: 1px solid rgba(245, 240, 230, 0.3);
-  color: rgba(245, 240, 230, 0.72);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-}
-.pay-card h3 {
-  margin-top: 16px;
+.pay-mini-head { display: flex; align-items: center; gap: 10px; }
+.pay-mini h4 {
+  margin: 0;
   font-family: var(--serif);
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--on-deep);
 }
-.pay-card p {
-  margin-top: 7px;
+.pay-mini p {
+  margin-top: 10px;
   font-size: 0.79rem;
   line-height: 1.8;
+  color: rgba(245, 240, 230, 0.74);
+}
+.pay-mini strong { font-weight: 600; color: #fff; }
+.pay-steps { display: grid; gap: 8px; margin-top: 12px; }
+.pay-steps li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: rgba(245, 240, 230, 0.74);
+}
+.pay-steps span {
+  padding-top: 2px;
+  font-family: var(--display);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+}
+.kakao-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 13px;
+}
+.kakao-qr {
+  flex: none;
+  width: 92px;
+  height: auto;
+  padding: 5px;
+  border-radius: 4px;
+  background: #fff;
+}
+.kakao-text p { margin-top: 0; }
+.kakao-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 9px;
+  font-size: 0.78rem;
+  color: var(--blue);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+.kakao-link svg { width: 12px; height: 12px; }
+.kakao-link:hover { border-bottom-color: currentColor; }
+@media (max-width: 860px) {
+  .kakao-qr { display: none; }
+}
+
+/* 취소 · 환불 */
+.policy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  margin-top: 14px;
+  padding: clamp(23px, 3.2vw, 34px);
+  border: 1px solid rgba(245, 240, 230, 0.18);
+  border-radius: 3px;
+  align-items: start;
+}
+.policy-head { grid-area: 1 / 1; }
+.policy-head h3 {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--on-deep);
+}
+.policy .pay-desc { color: rgba(245, 240, 230, 0.74); }
+.policy .pay-desc strong { font-weight: 600; color: #fff; }
+.refund-table { width: 100%; font-size: 0.84rem; color: var(--on-deep); grid-area: 1 / 2 / span 2 / 3; }
+.refund-table th,
+.refund-table td {
+  padding: 9px 2px;
+  border-bottom: 1px solid rgba(245, 240, 230, 0.14);
+  text-align: left;
+  font-weight: 400;
+}
+.refund-table thead th {
+  padding-bottom: 6px;
+  font-family: var(--display);
+  font-size: 0.61rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 230, 0.5);
+}
+.refund-table tbody th { color: rgba(245, 240, 230, 0.86); font-size: 0.82rem; }
+.refund-table td {
+  text-align: right;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+}
+.refund-table b { font-weight: 500; }
+.refund-table tbody tr:last-child th,
+.refund-table tbody tr:last-child td { border-bottom: 0; }
+.policy-notes {
+  grid-area: 2 / 1;
+  display: grid;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 240, 230, 0.14);
+}
+.policy-notes li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 0.78rem;
+  line-height: 1.75;
   color: rgba(245, 240, 230, 0.7);
 }
+.policy-notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--blush);
+}
+.policy-notes strong { font-weight: 600; color: #fff; }
+
+.pay-ico svg { width: 20px; height: 20px; color: var(--blue); }
 .contact-note {
   margin-top: 24px;
   font-size: 0.73rem;
@@ -1381,7 +1595,12 @@ html[data-theme="dark"] .hero-glow {
   .look-grid { grid-template-columns: repeat(2, 1fr); }
   .visit-grid { grid-template-columns: 1fr; }
   .map-card { max-width: 620px; }
-  .pay-grid { grid-template-columns: repeat(3, 1fr); }
+  .pay-band { grid-template-columns: 1fr; }
+  .policy { grid-template-columns: 1fr; }
+  .policy-head,
+  .refund-table,
+  .policy-notes { grid-area: auto; }
+  .gal-grid { columns: 3; }
 }
 
 @media (max-width: 860px) {
@@ -1391,7 +1610,6 @@ html[data-theme="dark"] .hero-glow {
   .facts p { padding: 18px; }
   .facts p:nth-child(3) { border-left: 0; padding-left: 0; }
   .facts p:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
-  .pay-grid { grid-template-columns: 1fr; }
   .menu-block-row { grid-template-columns: 1fr; gap: 26px; }
   .menu-list--two { grid-template-columns: 1fr; }
   .price-extras { grid-template-columns: 1fr; }
@@ -1414,7 +1632,9 @@ html[data-theme="dark"] .hero-glow {
   .arch { aspect-ratio: 4 / 4.6; }
   .frame-small { width: 64%; margin-top: 14px; padding: 7px; }
   .look-grid { grid-template-columns: 1fr; }
-  .look { padding: 24px 20px 20px; }
+  .look-body { padding: 20px 20px 18px; }
+  .gal-grid { columns: 2; column-gap: 8px; }
+  .gal-item { margin-bottom: 8px; }
   .section { padding: 58px 0; }
   .quote blockquote p { font-size: 1.08rem; }
   .footer-card-inner { flex-direction: column; gap: 22px; }
@@ -1438,4 +1658,11 @@ html[data-theme="dark"] .hero-glow {
   .menu-item-prices { gap: 14px; }
   .price-col { font-size: 1.06rem; }
   .contact-band::before { height: 15px; background-size: 22px 15px; }
+  .acct { padding: 15px 16px 14px; }
+  .acct-no { font-size: 1.16rem; letter-spacing: 0.06em; }
+  .pay-band { gap: 10px; }
+  .pay-mini { padding: 17px 16px; }
+  .grade-list { flex-wrap: wrap; justify-content: space-between; gap: 12px 10px; }
+  .grade-list p { white-space: normal; font-size: 0.7rem; }
+  .grade-chip { font-size: 0.6rem; letter-spacing: 0.1em; padding: 4px 9px; }
 }
