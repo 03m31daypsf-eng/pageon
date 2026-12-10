@@ -756,102 +756,342 @@ html[data-theme="dark"] .hero-glow {
 }
 .look-signature:hover { border-color: var(--blue); }
 
-/* ── 가격 ─────────────────────────────────────────────── */
+/* ── 가격 (메뉴판) ────────────────────────────────────── */
 .price-section {
   background: var(--paper-2);
   border-top: 1px solid var(--line);
 }
-.price-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(30px, 5vw, 62px);
-  align-items: start;
+.price-head { max-width: 720px; }
+.inline-link {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-.price-lead { position: sticky; top: 108px; }
-.price-note {
-  margin-top: 28px;
-  padding: 20px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
-}
-.chip {
-  display: inline-block;
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-}
-.price-note p {
-  margin-top: 12px;
-  font-size: 0.83rem;
-  line-height: 1.85;
-  color: var(--ink-soft);
-}
-.price-card {
+.inline-link:hover { color: var(--ink); }
+
+.menu-board {
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: clamp(22px, 3.4vw, 46px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: clamp(20px, 3vw, 32px);
+  box-shadow: var(--shadow-card);
 }
-.price-table { width: 100%; font-size: 0.88rem; }
-.price-table thead th {
-  padding: 0 0 10px;
-  border-bottom: 1px solid var(--line-strong);
+.menu-block + .menu-block {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.menu-block-row + .menu-block {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.menu-block-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(22px, 3vw, 48px);
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.menu-block-row .menu-block {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+.menu-block-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+.menu-block-en {
   font-family: var(--display);
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
+  color: var(--blue-deep);
+}
+.menu-block-ko {
+  font-family: var(--serif);
+  font-size: 0.82rem;
   color: var(--ink-mute);
-  text-align: left;
 }
-.price-table tbody tr { border-bottom: 1px solid var(--line); }
-.price-table tbody tr:last-child { border-bottom: 0; }
-.price-table tbody th,
-.price-table tbody td {
-  padding: 12px 0;
-  text-align: left;
-  vertical-align: top;
+
+.menu-list {
+  display: grid;
+  gap: 0;
+  margin-top: 6px;
 }
-.price-table tbody th {
-  font-weight: 500;
-  font-size: 0.9rem;
+.menu-list--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(22px, 3vw, 52px);
+}
+.menu-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-item:last-child { border-bottom: 0; }
+.menu-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.menu-item-leader {
+  flex: 1 1 24px;
+  min-width: 14px;
+  border-bottom: 1px dotted var(--line-strong);
+  transform: translateY(-3px);
+}
+.menu-item-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
-.row-sub {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.71rem;
-  font-weight: 400;
+.menu-item-tag {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  font-family: var(--font);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+}
+.menu-item-desc {
+  margin-top: 5px;
+  padding-right: 8px;
+  font-size: 0.78rem;
+  line-height: 1.7;
   color: var(--ink-mute);
 }
-.price-table .price {
-  text-align: right;
-  color: var(--ink-mute);
-  letter-spacing: 0.1em;
-}
-.price-table .group th {
-  padding: 20px 0 7px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.menu-item-desc b { font-weight: 600; color: var(--ink-soft); }
+.menu-item-price {
+  flex: 0 0 auto;
   font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.won {
+  margin-left: 2px;
+  font-family: var(--font);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-mute);
+  vertical-align: 2px;
+}
+
+/* 추가 요금 · 지정 추가금 · 횟수권 */
+.price-extras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+  margin-top: 16px;
+}
+.price-panel {
+  padding: clamp(20px, 2.4vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.price-panel-en {
+  font-family: var(--display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+.price-panel-ko {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.fee-list { margin-top: 14px; }
+.fee-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--line-strong);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.fee-list li:last-child { border-bottom: 0; }
+.fee-list b {
+  flex: 0 0 auto;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.fee-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.fee-table thead th {
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font);
   font-size: 0.64rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
-  color: var(--blue-deep);
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+  text-align: right;
 }
-.price-table tr.group:first-child th { border-top: 0; }
-.price-foot {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-size: 0.75rem;
-  line-height: 1.8;
+.fee-table thead th:first-child { text-align: left; }
+.fee-table tbody th {
+  padding: 9px 0;
+  text-align: left;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px dotted var(--line);
+  white-space: nowrap;
+}
+.fee-table tbody td {
+  padding: 9px 0;
+  text-align: right;
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--ink);
+  border-bottom: 1px dotted var(--line);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.fee-table tbody tr:last-child th,
+.fee-table tbody tr:last-child td { border-bottom: 0; }
+.price-panel-foot {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  line-height: 1.7;
   color: var(--ink-mute);
 }
+
+/* 등급 · 포인트 */
+.grade-band {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  margin-top: 16px;
+  padding: clamp(24px, 3.2vw, 38px) clamp(22px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--deep-bg);
+  color: var(--on-deep);
+}
+.grade-copy .eyebrow { color: var(--blue); }
+.grade-copy h3 {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+.grade-list {
+  display: flex;
+  gap: clamp(14px, 2.6vw, 32px);
+}
+.grade-list li { text-align: center; }
+.grade-list p {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+  color: rgba(245, 240, 230, 0.78);
+  white-space: nowrap;
+}
+.grade-chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: var(--display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-deep);
+}
+.grade-yellow { background: #e7d9a8; color: #2f2a1d; border-color: #e7d9a8; }
+.grade-pink { background: #e8b9bf; color: #3a2026; border-color: #e8b9bf; }
+.grade-blue { background: #a8c6e5; color: #1d3147; border-color: #a8c6e5; }
+
+/* 예약 안내 */
+.price-notes {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(14px, 2.4vw, 24px);
+  margin-top: 16px;
+}
+.price-note-block {
+  padding: clamp(20px, 2.6vw, 30px);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+.price-note-block h3 {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.price-note-block ul {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+.price-note-block li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.price-note-block li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.price-note-block p {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.price-note-block strong { font-weight: 600; color: var(--ink); }
+.price-note-call {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+.price-note-call a { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
 
 /* ── 예약 ─────────────────────────────────────────────── */
 .contact-band {
@@ -1128,8 +1368,6 @@ html[data-theme="dark"] .hero-glow {
   .frame-small { position: static; width: 56%; margin: 16px 0 0 auto; }
   .frame-wide figcaption { padding-left: 0; }
   .look-grid { grid-template-columns: repeat(2, 1fr); }
-  .price-grid { grid-template-columns: 1fr; }
-  .price-lead { position: static; }
   .visit-grid { grid-template-columns: 1fr; }
   .map-card { max-width: 620px; }
   .pay-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1143,6 +1381,12 @@ html[data-theme="dark"] .hero-glow {
   .facts p:nth-child(3) { border-left: 0; padding-left: 0; }
   .facts p:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
   .pay-grid { grid-template-columns: 1fr; }
+  .menu-block-row { grid-template-columns: 1fr; gap: 26px; }
+  .menu-list--two { grid-template-columns: 1fr; }
+  .price-extras { grid-template-columns: 1fr; }
+  .grade-band { grid-template-columns: 1fr; }
+  .grade-list { justify-content: space-between; }
+  .price-notes { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 620px) {
@@ -1167,6 +1411,10 @@ html[data-theme="dark"] .hero-glow {
 }
 
 @media (max-width: 380px) {
+  .menu-item-leader { display: none; }
+  .menu-item-head { gap: 8px; }
+  .menu-item-price { margin-left: auto; }
+  .menu-item-name { font-size: 0.95rem; }
   .topbar-inner { height: 60px; gap: 8px; }
   .topbar-actions { gap: 8px; }
   .brand-word { font-size: 1rem; letter-spacing: 0.18em; }
@@ -1174,7 +1422,9 @@ html[data-theme="dark"] .hero-glow {
   .theme-toggle { width: 34px; height: 34px; }
   .topbar-actions .btn-sm { padding: 9px 12px; font-size: 0.74rem; }
   .hero h1 { font-size: 1.95rem; }
-  .price-card { padding: 16px 14px; }
-  .price-table { font-size: 0.84rem; }
+  .menu-board { padding: 18px 15px; }
+  .menu-item-price { font-size: 1.18rem; }
+  .menu-item-prices { gap: 14px; }
+  .price-col { font-size: 1.06rem; }
   .contact-band::before { height: 15px; background-size: 22px 15px; }
 }
