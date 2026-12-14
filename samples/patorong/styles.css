@@ -1051,7 +1051,6 @@ strong { font-weight: 600; }
 .copy { margin-top: 10px; font-size: 11.5px; color: var(--ink-mute); letter-spacing: 0.02em; }
 
 /* ── 모바일 하단 예약 바 ────────────────────────────────────── */
-.mobile-cta { display: none; }
 
 /* ── 등장 효과 ──────────────────────────────────────────────── */
 .reveal {
@@ -1092,7 +1091,7 @@ strong { font-weight: 600; }
   .brand-sub { display: none; }
   .brand-word { font-size: 19px; }
   .theme-toggle { width: 34px; height: 34px; }
-  .topbar .btn-sm { display: none; }
+  .topbar .btn-sm { padding: 8px 14px; font-size: 12.5px; }
 
   .hero { padding-top: 26px; }
   .hero h1 { font-size: clamp(30px, 8.4vw, 40px); }
@@ -1120,29 +1119,6 @@ strong { font-weight: 600; }
   .footer-top { flex-direction: column; gap: 16px; }
   .footer-contact { flex-direction: column; gap: 6px; }
 
-  .mobile-cta {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    z-index: 90;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 18px;
-    border-radius: 999px;
-    background: var(--btn-bg);
-    color: var(--btn-ink);
-    font-size: 15px;
-    font-weight: 600;
-    box-shadow: 0 16px 34px -16px rgba(58, 39, 33, 0.7);
-    opacity: 0;
-    transform: translateY(130%);
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-  .mobile-cta.on { opacity: 1; transform: none; pointer-events: auto; }
-  body { padding-bottom: 68px; }
 }
 
 @media (max-width: 380px) {

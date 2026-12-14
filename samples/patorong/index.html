@@ -616,10 +616,6 @@
   </div>
 </footer>
 
-<a class="mobile-cta" href="https://booking.kakao.com/detail/ticketStore/36493" target="_blank" rel="noopener">
-  카카오톡으로 예약하기
-</a>
-
 <script>
   // 라이트 / 다크 전환
   (function () {
@@ -648,19 +644,6 @@
     });
     if (mq.addEventListener) mq.addEventListener('change', sync);
     sync();
-  })();
-
-  // 모바일 하단 예약 바: 히어로를 지나면 나타납니다.
-  (function () {
-    var cta = document.querySelector('.mobile-cta');
-    if (!cta) return;
-    var shown = false;
-    function update() {
-      var show = window.scrollY > 560;
-      if (show !== shown) { shown = show; cta.classList.toggle('on', show); }
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    update();
   })();
 
   // 부드러운 등장 효과 (모션이 줄어든 환경에서는 생략)
